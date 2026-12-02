@@ -1,0 +1,32 @@
+# DPM Desktop 1.0.0 Preview
+
+首个可下载的桌面测试版。原有 DPM Desktop macOS 多页面界面与原版 Illustrator MCP v0.5.0 集成，无需单独安装 Node.js 或 npm。此版本不是正式稳定发行版。
+
+## 主要功能
+
+- 自动识别 Illustrator，启动、停止及重启本机 MCP 服务。
+- 回环 HTTP MCP、Bearer 认证及 Codex 配置入口。
+- 完整接入原版 94 项工具，不改写业务 handler。
+- 保留普通 Core 设计操作与按需使用的原版 Production 工作流。
+- 原生概览、连接、诊断、设置和关于页面；支持系统浅色与深色外观。
+
+## 验证范围
+
+- 同一 Runtime 的集成基线：真实 Illustrator 31.0.0 读取、HTTP 认证、94/94 descriptor、SSE 排空、服务启停及重启通过。
+- 同一 Runtime 的生产基线：10 人姓名贴、5 张二维码素材嵌入、Smart Text 重排、AI 保存、PNG / PDF 导出及 Codex 原生读取通过。
+- 本次 DMG：只读挂载、复制安装、App / Node ad-hoc 签名复验、自包含 MCP 握手与正常退出通过。
+- 第二台 Mac 的安装和生产测试、最终安装包的一键配置真实写入尚未完成。
+
+## 下载与安装
+
+适用于 Apple Silicon（arm64）、macOS 15.0 或更新版本。下载 DMG 和 SHA256SUMS.txt，校验后将 App 拖入 Applications。首次控制 Illustrator 时可能需要 macOS 自动化权限。首次启动受 Gatekeeper 拦截时，先核实来源及校验值，再按设备策略和 [Apple 官方说明](https://support.apple.com/zh-cn/102445) 处理。
+
+## 已知限制
+
+- 当前为 ad-hoc 签名、未公证测试包，不保证无警告安装；临时 D 图标尚未替换。
+- Intel Mac 未支持；Illustrator 31.0.0 的上游兼容性提示仍存在。
+- 多个客户端共享原版 workflow 状态，建议单 Agent 顺序使用。
+- Smart Text 重排后，`modify_object` 可能返回旧高度；请重新读取最终布局信息。
+- Codex 会话凭证在 macOS 注销或重新登录后可能需要重新配置。
+
+原版 MCP：[design-production-mcp v0.5.0](https://github.com/BlahBlahBlahBB/design-production-mcp/commit/861c7796951e57dbeacc67c47683df20615e9e49)。
