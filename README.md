@@ -10,7 +10,7 @@
 
 DPM Desktop 将已有的 [Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp) 封装为自包含的桌面 App，让 Codex 等支持 MCP 的客户端连接本机 Illustrator。保留原有 94 项工具及业务工作流，无需单独安装 Node.js 或 npm，无需为普通设计任务在 App 内再次审批。
 
-**快速入口：** [下载安装包](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.0-preview/DPM-Desktop-1.0.0-QA-macOS-arm64.dmg) · [发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.0-preview) · [原版 Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp)
+**快速入口：** [下载安装包](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.0-preview/DPM-Desktop-1.0.0-Preview-macOS-arm64.dmg) · [发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.0-preview) · [原版 Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp)
 
 > **当前版本：DPM Desktop 1.0.0 Preview（Build 1）**
 >
@@ -22,22 +22,22 @@ DPM Desktop 将已有的 [Illustrator MCP](https://github.com/BlahBlahBlahBB/des
 
 ### macOS · Apple Silicon
 
-<a href="https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.0-preview/DPM-Desktop-1.0.0-QA-macOS-arm64.dmg"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-1.0.0%20Preview-black?style=for-the-badge&logo=apple" alt="下载 DPM Desktop 1.0.0 Preview"></a>
+<a href="https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.0-preview/DPM-Desktop-1.0.0-Preview-macOS-arm64.dmg"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-1.0.0%20Preview-black?style=for-the-badge&logo=apple" alt="下载 DPM Desktop 1.0.0 Preview"></a>
 
 - [查看 v1.0.0-preview Release](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.0-preview)
 - [SHA-256 校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.0-preview/SHA256SUMS.txt)
-- 安装包约 76 MB；包含 App 和内嵌 MCP Runtime / Node.js 环境。
+- 安装包 76.80 MB（76,803,596 字节）；包含 App 和内嵌 MCP Runtime / Node.js 环境。
 
 下载后在终端校验：
 
 ```bash
-shasum -a 256 ~/Downloads/DPM-Desktop-1.0.0-QA-macOS-arm64.dmg
+shasum -a 256 ~/Downloads/DPM-Desktop-1.0.0-Preview-macOS-arm64.dmg
 ```
 
 本次测试包的预期 SHA-256：
 
 ```text
-fcc38311a5cdb9b5741b2214d2b0c771aacde75baa88d89b01bb3c78683e977e
+d20ca95cdf7e135595a1435b912a9f021f72d4c1b1e7afccd4ee663e51dae64b
 ```
 
 以对应 Release 随附的 `SHA256SUMS.txt` 为准。校验值不匹配时不要安装。

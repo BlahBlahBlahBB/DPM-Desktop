@@ -1,6 +1,6 @@
 # 第三方开源声明
 
-本项目由独立维护者维护，并以 MIT License 发布。
+下文的 MIT 许可适用于内嵌的原版 Design Production MCP。DPM Desktop 桌面外壳的许可单独处理。
 
 下面列出的第三方代码被直接包含在公开 Runtime 中，或作为重要基础被适配使用。对应项目原有的版权声明和许可证仍然有效。
 
@@ -16,7 +16,7 @@ IE3JP 的 Core Registry、Tool Modules、文件传输、JSX Helpers 和图片 He
 
 上游 MIT License 文本保存在：
 
-`src/illustrator/core/ie3jp/LICENSE`
+`DPM Desktop.app/Contents/Resources/DPMRuntime/app/src/illustrator/core/ie3jp/LICENSE`，另见本仓库的 [IE3JP MIT 原文](IE3JP-MIT.txt)。
 
 本地只进行了有限集成调整，包括：
 
@@ -33,6 +33,7 @@ IE3JP Core 仍然直接操作当前活动 Illustrator 文档。
 - 已审查版本：`fc7625410b62c833fce100f67cf18a97588279c5`
 - 许可证：MIT
 - 版权：Copyright (c) 2018 Alexander Ladygin
+- [MIT 许可原文](Alexander-Ladygin-MIT.txt)
 
 项目从 `libraries/AI_PS_Library.js` 的成熟 Action 实现中适配了固定 Action Payload，用于：
 
@@ -47,6 +48,7 @@ DPM 只提供固定、类型化的当前选区调用接口，不暴露任意 Act
 - 已审查版本：`9b3e3eeade9ba748f41612ec4697bb6a5c2489c2`
 - 许可证：MIT
 - 版权：Copyright (c) 2025 Sergey Osokin
+- [MIT 许可原文](Creold-MIT.txt)
 
 本项目适配了其成熟的非交互 Illustrator DOM 行为，用于：
 
@@ -65,6 +67,8 @@ DPM 只提供固定、类型化的当前选区调用接口，不暴露任意 Act
 - 版权：Copyright (C) 2012-present SheetJS LLC
 
 DPM Production 的输入解析基础设施使用官方 SheetJS Community Edition 包读取 Excel 第一工作表。
+
+安装包在 `DPMRuntime/app/node_modules` 中保留各依赖的许可全文，包括 SheetJS 的 Apache-2.0 许可。内嵌 Node.js 的版权、许可及随附第三方声明见 [Node.js LICENSE](Node-LICENSE.txt)。
 
 ## 未包含：Jinkeda
 

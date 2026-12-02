@@ -19,7 +19,7 @@
 
 ## 下载与安装
 
-适用于 Apple Silicon（arm64）、macOS 15.0 或更新版本。下载 DMG 和 SHA256SUMS.txt，校验后将 App 拖入 Applications。首次控制 Illustrator 时可能需要 macOS 自动化权限。首次启动受 Gatekeeper 拦截时，先核实来源及校验值，再按设备策略和 [Apple 官方说明](https://support.apple.com/zh-cn/102445) 处理。
+适用于 Apple Silicon（arm64）、macOS 15.0 或更新版本。下载 `DPM-Desktop-1.0.0-Preview-macOS-arm64.dmg`（76,803,596 字节）和 `SHA256SUMS.txt`，校验后将 App 拖入 Applications。首次控制 Illustrator 时可能需要 macOS 自动化权限。首次启动受 Gatekeeper 拦截时，先核实来源及校验值，再按设备策略和 [Apple 官方说明](https://support.apple.com/zh-cn/102445) 处理。
 
 ## 已知限制
 
