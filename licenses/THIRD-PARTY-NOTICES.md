@@ -84,4 +84,4 @@ DPM Production 的输入解析基础设施使用官方 SheetJS Community Edition
 
 同时更新本文档和：
 
-[docs/open-source-origins.md](docs/open-source-origins.md)
+[docs/open-source-origins.md](https://github.com/BlahBlahBlahBB/design-production-mcp/blob/861c7796951e57dbeacc67c47683df20615e9e49/docs/open-source-origins.md)
