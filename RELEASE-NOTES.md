@@ -1,3 +1,27 @@
+# DPM Desktop 1.0.1 Preview · Build 3
+
+本次 Preview 基于正式源码提交 `a4fcd908c1c2f25694cdf2c1c5a4e394a2eaec3d`，保留 1.0.0 历史版本。
+
+## 主要更新
+
+- 取消启动时的 Keychain 依赖。
+- 自动初始化本地访问令牌。
+- 默认复制包含 `Bearer` 前缀的令牌，并支持单独复制原始令牌。
+- 保留原版 MCP v0.5.0 与 94 项工具，业务 handler 不变。
+
+## 已知限制
+
+- Illustrator 后台文字创建可能出现延迟或超时。超时后应先回读对象状态，避免重复写入；必要时可将 Illustrator 切换至前台。
+- 不将后台状态描述为已证实的唯一根因。
+- 继续保留未公证、系统兼容性、凭据存储及其他 1.0.0 Preview 重要说明。
+
+## 下载
+
+- [DPM-Desktop-1.0.1-Preview-macOS-arm64.dmg](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/DPM-Desktop-1.0.1-Preview-macOS-arm64.dmg)
+- [SHA256SUMS.txt](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/SHA256SUMS.txt)
+
+---
+
 # DPM Desktop 1.0.0 Preview
 
 首个可下载的桌面测试版。原有 DPM Desktop macOS 多页面界面与原版 Illustrator MCP v0.5.0 集成，无需单独安装 Node.js 或 npm。此版本不是正式稳定发行版。

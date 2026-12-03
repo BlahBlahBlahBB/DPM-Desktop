@@ -1,5 +1,7 @@
 # DPM Desktop
 
+[![Latest Preview](https://img.shields.io/badge/Latest%20Preview-v1.0.1%20Build%203-f59e0b?logo=github)](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.1-preview)
+
 [![Release](https://img.shields.io/badge/Release-v1.0.0%20Preview-2563eb?logo=github)](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.0-preview)
 ![Platform](https://img.shields.io/badge/macOS-15%2B%20%7C%20Apple%20Silicon-111827?logo=apple)
 ![MCP Runtime](https://img.shields.io/badge/MCP-v0.5.0-2563eb)
@@ -10,15 +12,24 @@
 
 DPM Desktop 将已有的 [Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp) 封装为自包含的桌面 App，让 Codex 等支持 MCP 的客户端连接本机 Illustrator。保留原有 94 项工具及业务工作流，无需单独安装 Node.js 或 npm，无需为普通设计任务在 App 内再次审批。
 
-**快速入口：** [下载安装包](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.0-preview/DPM-Desktop-1.0.0-Preview-macOS-arm64.dmg) · [发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.0-preview) · [原版 Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp)
+**快速入口：** [下载 1.0.1 Preview](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/DPM-Desktop-1.0.1-Preview-macOS-arm64.dmg) · [发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.1-preview) · [原版 Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp)
 
-> **当前版本：DPM Desktop 1.0.0 Preview（Build 1）**
+> **当前版本：DPM Desktop 1.0.1 Preview（Build 3）**
 >
 > 这是供本地体验与跨设备测试的 Preview 版本，不是经过 Apple 公证的正式稳定发行版。当前采用 ad-hoc 签名，仅支持 Apple Silicon；另一台 Mac 的安装和业务兼容性尚待验证。App 目前沿用临时 D 图标。DPM Desktop 是独立项目，不是 Adobe 或 OpenAI 官方产品。
 
 <br>
 
 ## 📂 Download
+
+### 最新：1.0.1 Preview · Build 3
+
+- [下载 DPM-Desktop-1.0.1-Preview-macOS-arm64.dmg](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/DPM-Desktop-1.0.1-Preview-macOS-arm64.dmg)
+- [SHA-256 校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/SHA256SUMS.txt)
+- 版本：1.0.1；Build：3；MCP Runtime：v0.5.0；工具：94 项。
+- 主要更新：取消启动时 Keychain 依赖；自动初始化本地访问令牌；默认复制包含 `Bearer` 前缀的令牌，并支持单独复制原始令牌。
+
+1.0.1 Preview 保留未公证、系统兼容性、凭据存储及其他既有重要说明。Illustrator 后台文字创建可能延迟或超时；超时后请先回读对象状态，必要时切换 Illustrator 到前台。后台状态不被描述为已证实的唯一根因。
 
 ### macOS · Apple Silicon
 
