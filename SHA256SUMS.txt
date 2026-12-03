@@ -1,1 +1,1 @@
-d20ca95cdf7e135595a1435b912a9f021f72d4c1b1e7afccd4ee663e51dae64b  DPM-Desktop-1.0.0-Preview-macOS-arm64.dmg
+b8130a85fbad9a281f72bfc9f1da7aef7ca873a06af20cec56da9636146620b8  DPM-Desktop-1.0.1-Preview-macOS-arm64.dmg
