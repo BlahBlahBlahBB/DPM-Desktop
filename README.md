@@ -1,6 +1,8 @@
 # DPM Desktop
 
-[![Latest Preview](https://img.shields.io/badge/Latest%20Preview-v1.0.1%20Build%203-f59e0b?logo=github)](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.1-preview)
+<img src="assets/dpm-logo.png" alt="DPM Desktop 正式 Logo" width="64" height="64">
+
+[![Latest Preview](https://img.shields.io/badge/Latest%20Preview-v1.0.2%20Build%204-f59e0b?logo=github)](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.2-preview)
 
 ![Platform](https://img.shields.io/badge/macOS-15%2B%20%7C%20Apple%20Silicon-111827?logo=apple)
 ![MCP Runtime](https://img.shields.io/badge/MCP-v0.5.0-2563eb)
@@ -11,42 +13,43 @@
 
 DPM Desktop 将已有的 [Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp) 封装为自包含的桌面 App，让 Codex 等支持 MCP 的客户端连接本机 Illustrator。保留原有 94 项工具及业务工作流，无需单独安装 Node.js 或 npm，无需为普通设计任务在 App 内再次审批。
 
-**快速入口：** [下载 1.0.1 Preview](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/DPM-Desktop-1.0.1-Preview-macOS-arm64.dmg) · [发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.1-preview) · [原版 Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp)
+**快速入口：** [下载 1.0.2 Preview](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.2-preview/DPM-Desktop-1.0.2-Preview-macOS-arm64.dmg) · [发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.2-preview) · [原版 Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp)
 
-> **当前版本：DPM Desktop 1.0.1 Preview（Build 3）**
+> **当前版本：DPM Desktop 1.0.2 Preview（Build 4）**
 >
-> 这是供本地体验与跨设备测试的 Preview 版本，不是经过 Apple 公证的正式稳定发行版。当前采用 ad-hoc 签名，仅支持 Apple Silicon；另一台 Mac 的安装和业务兼容性尚待验证。App 目前沿用临时 D 图标。DPM Desktop 是独立项目，不是 Adobe 或 OpenAI 官方产品。
+> 这是供本地体验与跨设备测试的 Preview 版本，不是经过 Apple 公证的正式稳定发行版。当前采用 ad-hoc 签名，仅支持 Apple Silicon；另一台 Mac 的安装和业务兼容性尚待验证。本版本已集成正式 Logo 与 macOS App 图标。DPM Desktop 是独立项目，不是 Adobe 或 OpenAI 官方产品。
 
 <br>
 
 ## 📂 Download
 
-### 最新：1.0.1 Preview · Build 3 · Apple Silicon
+### 最新：1.0.2 Preview · Build 4 · Apple Silicon
 
-<a href="https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/DPM-Desktop-1.0.1-Preview-macOS-arm64.dmg"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-1.0.1%20Preview-black?style=for-the-badge&logo=apple" alt="下载 DPM Desktop 1.0.1 Preview"></a>
+<a href="https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.2-preview/DPM-Desktop-1.0.2-Preview-macOS-arm64.dmg"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-1.0.2%20Preview-black?style=for-the-badge&logo=apple" alt="下载 DPM Desktop 1.0.2 Preview"></a>
 
-- [查看发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.1-preview) · [SHA-256 校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/SHA256SUMS.txt)
-- 安装包：41.15 MB（41,152,641 字节）；包含 App 和内嵌 MCP Runtime / Node.js。
-- 版本：1.0.1；Build：3；MCP Runtime：v0.5.0；工具：94 项。
-- 主要更新：移除启动时 Keychain 依赖；自动初始化本机访问令牌；默认复制包含 `Bearer` 前缀的令牌，并支持单独复制原始令牌。
+- [查看发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.2-preview) · [SHA-256 校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.2-preview/SHA256SUMS.txt)
+- 安装包：54.43 MB（54,434,793 字节）；包含 App 和内嵌 MCP Runtime / Node.js。
+- 版本：1.0.2；Build：4；MCP Runtime：v0.5.0；工具：94 项。
+- 本版更新：正式 Logo、macOS App 图标、正式 MCP 名称 `dpm-desktop`、改进 Codex 一键配置和回读验证。原版 Runtime 与业务 handler 保持不变。
 
 下载后在终端校验：
 
 ```bash
-shasum -a 256 ~/Downloads/DPM-Desktop-1.0.1-Preview-macOS-arm64.dmg
+shasum -a 256 ~/Downloads/DPM-Desktop-1.0.2-Preview-macOS-arm64.dmg
 ```
 
 预期 SHA-256：
 
 ```text
-b8130a85fbad9a281f72bfc9f1da7aef7ca873a06af20cec56da9636146620b8
+96df68e61e6006b4afc38bf5ea6afdc5e5976683588a1857f9f459ec263a20b1
 ```
 
-GitHub 发布资产的 SHA-256 与本地构建记录一致；发布端的完整匿名下载复验因网络传输错误尚未完成。校验值不匹配时不要安装。
+发布端已完成匿名下载及 SHA-256 校验；GitHub 发布资产的 digest 与本地构建记录一致。校验值不匹配时不要安装。
 
 ### 历史版本
 
-[v1.0.0 Preview · Build 1](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.0-preview) · [历史校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.0-preview/SHA256SUMS.txt)
+- [v1.0.1 Preview · Build 3](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.1-preview) · [校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/SHA256SUMS.txt)
+- [v1.0.0 Preview · Build 1](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.0-preview) · [校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.0-preview/SHA256SUMS.txt)
 
 <br>
 
@@ -69,9 +72,11 @@ GitHub 发布资产的 SHA-256 与本地构建记录一致；发布端的完整�
 1. 确保本机 Codex 已安装并登录，且其 CLI 支持 HTTP MCP 和 `--bearer-token-env-var`。
 2. 打开 DPM Desktop 的「连接 → 配置 Codex」，阅读确认信息后按提示配置。
 3. 完全退出并重新打开 Codex，使其加载 MCP 配置。
-4. 让 Codex 使用配置好的 DPM MCP，先查询 `illustrator_status` 和 `get_document_info`。
+4. 在 Codex 的 MCP 服务器列表中确认 `dpm-desktop` 已启用，再让 Codex 使用该服务器查询 `illustrator_status` 和 `get_document_info`。
 
-一键配置功能已完成隔离测试和本机确认弹窗验证，当前安装包的真实配置写入与第二台 Mac 的完整流程仍待验证。当前实现使用用户会话环境凭证；macOS 注销或重新登录后可能需要再次配置。不要将访问令牌发送给他人或粘贴到公开日志、截图和 Issue。
+1.0.2 的一键配置会新增或复用 `dpm-desktop`，并回读核对名称、启用状态、Streamable HTTP、URL 和 Bearer 环境变量引用（`DPM_DESKTOP_TOKEN`）。同名冲突时保留现有配置，不直接覆盖。新增、复用、冲突和失败分别提示。App 的 MCP 握手状态不等同于 Codex 已连接。
+
+本机已验证首次添加、重复复用、隔离冲突保护及重启 Codex 桌面后的 94 项工具发现和原生读取。旧版用户如仍有历史 DPM 连接，可核对后手动移除不再使用的条目，避免重复连接同一 Runtime；新版不会自动删除其他 MCP 配置。当前实现使用用户会话环境凭证；macOS 注销或重新登录后可能需要再次配置。不要将访问令牌发送给他人或粘贴到公开日志、截图和 Issue。第二台 Mac 的完整流程仍待验证。
 
 ### 连接其他 MCP 客户端
 
@@ -83,7 +88,7 @@ http://127.0.0.1:43136/mcp
 
 HTTP 认证使用 `Authorization: Bearer <你的本机访问令牌>`。以 App 实际显示的地址为准。访问令牌用于本机 MCP 连接，并非软件激活码。
 
-1.0.1 将 App 的本机访问令牌保存于当前用户专属文件（权限 `0600`，目录 `0700`），启动时不再读取或写入 Keychain。文件权限限制其他普通用户访问，但不能提供 Keychain 同等级的同用户进程隔离。若旧令牌无法继续使用并生成了新令牌，需要更新客户端配置。复制时请按客户端要求选择完整 `Bearer` 值或原始令牌，避免重复添加前缀。
+自 1.0.1 起，App 将本机访问令牌保存于当前用户专属文件（权限 `0600`，目录 `0700`），启动时不再读取或写入 Keychain。文件权限限制其他普通用户访问，但不能提供 Keychain 同等级的同用户进程隔离。若旧令牌无法继续使用并生成了新令牌，需要更新客户端配置。复制时请按客户端要求选择完整 `Bearer` 值或原始令牌，避免重复添加前缀。
 
 当前服务仅用于本机连接，不提供远程 MCP 服务。其他 MCP 客户端的兼容性未逐一验证。
 
@@ -105,7 +110,9 @@ DPM Desktop 是原版 Illustrator MCP 的 macOS 管理外壳，而不是另一�
 
 ## 📗 主要功能
 
-![DPM Desktop 连接页面实机截图](assets/connection.jpg)
+![DPM Desktop 历史版本连接页面实机截图](assets/connection.jpg)
+
+*历史版本实机截图（1.0.0 界面基线，仅用于展示原有布局）；1.0.2 已更换正式 Logo 并改进 Codex 配置。*
 
 ### 原生 macOS 管理界面
 
@@ -138,7 +145,7 @@ DPM Desktop 是原版 Illustrator MCP 的 macOS 管理外壳，而不是另一�
 | 保存与导出 | 工作副本、AI、10 张姓名贴 PNG、10 页 PDF，原始模板哈希保持一致 |
 | Codex 原生 MCP | Illustrator 状态及文档信息读取通过 |
 
-上述生产验证来自使用相同原版 Runtime 的 Plan B QA 基线；1.0.0 安装包已完成本机安装、签名及 MCP 握手烟测，1.0.1 Build 3 已完成本机启动及 Agent 原生读写验证。尚未在第二台 Mac 重跑上述业务案例。
+上述生产验证来自使用相同原版 Runtime 的 Plan B QA 基线；1.0.0 安装包已完成本机安装、签名及 MCP 握手烟测，1.0.1 Build 3 已完成本机启动及 Agent 原生读写验证；1.0.2 Build 4 已完成本机安装、正式 MCP 命名迁移、Codex 一键配置及桌面端原生读取验证。尚未在第二台 Mac 重跑上述业务案例。
 
 <br>
 
@@ -163,7 +170,7 @@ DPM Desktop 是原版 Illustrator MCP 的 macOS 管理外壳，而不是另一�
 - Smart Text 自动重排成功后，`modify_object` 的响应可能仍返回重排前的高度；后续布局计算前应重新读取最终对象或画板信息。
 - macOS 注销或重新登录后，Codex 的会话凭证可能需要重新配置。
 - 另一台 Mac 实际安装与生产验证仍待完成；暂不承诺所有 macOS / Illustrator / MCP 客户端组合的兼容性。
-- 首次预览版使用临时 D 标识；正式 Logo 待定稿。
+- 旧版 DPM MCP 配置可能需要用户主动清理，避免重复连接；新版不会自动删除其他客户端配置。
 
 <br>
 
@@ -195,13 +202,21 @@ DPM Desktop 保留原版业务 handler，不为桌面封装重新迁移工具。
 
 ## 📌 Release scope
 
-**v1.0.1-preview · Build 3**
+**v1.0.2-preview · Build 4**
+
+- 集成正式 Logo 和 macOS App 图标；默认 MCP 名称为 `dpm-desktop`。
+- 一键配置支持回读验证、新增与复用区分、同名冲突保护；本机完成 Codex 桌面端重启后的原生连接与 94 项工具发现。
+- 最终 DMG 本机安装、许可证、凭据泄漏检查及原版 Runtime 一致性通过；业务 handler 未修改。
+- 发布资产大小和 digest 与本地记录一致，发布端匿名下载校验通过。
+- 正式 Developer ID 签名、公证、第二台 Mac 及注销后凭据继承验证仍待完成。
+
+**v1.0.1-preview · Build 3（历史基线）**
 
 - 移除启动流程的 Keychain 依赖，保留自动启动及原有 94 项 MCP 工具。
 - 本机用户实测：启动无 Keychain 密码弹窗、Bearer 展示、MCP 原生读取及设计写入最终完成。
 - Illustrator 后台文字创建仍存在已知延迟或超时限制；未修改原版业务 handler。
 - 本地分发检查通过；GitHub 资产大小及 digest 与本地构建记录一致，完整匿名下载复验尚待完成。
-- 正式 Logo、公证、第二台 Mac 实测及最终安装包的一键配置完整验证仍待完成。
+- 当时正式 Logo 与一键配置完整验证尚待完成（已在 1.0.2 本机完成）；公证和跨设备验证仍待完成。
 
 **v1.0.0-preview · Build 1（历史基线）**
 
@@ -210,6 +225,6 @@ DPM Desktop 保留原版业务 handler，不为桌面封装重新迁移工具。
 - 本机 HTTP Bearer、服务启动 / 停止 / 重启及 SSE 排空验证通过（集成基线）。
 - 本机生产案例及 Codex 原生读取验证通过（业务验收基线）。
 - DMG 校验、只读挂载、复制安装、签名复验与内嵌 Runtime 握手通过（本次安装包）。
-- 正式 Developer ID / 公证、第二台 Mac 实测和最终 Logo 尚未完成。
+- 当时正式 Developer ID / 公证、第二台 Mac 实测和最终 Logo 尚未完成。
 
 问题反馈：[GitHub Issues](https://github.com/BlahBlahBlahBB/DPM-Desktop/issues)。建议附上 macOS 版本、处理器架构、Illustrator 版本、DPM 版本及脱敏诊断信息。请勿上传访问令牌、私有设计稿或未脱敏的本地日志。

@@ -1,3 +1,30 @@
+# DPM Desktop 1.0.2 Preview · Build 4
+
+发布于 2026-12-03，适用于 Apple Silicon（arm64）、macOS 15.0 或更新版本。
+
+## 更新内容
+
+- 正式 Logo 及 macOS App 图标。
+- 默认 MCP 服务器名称：`dpm-desktop`；Bearer 环境变量引用：`DPM_DESKTOP_TOKEN`。
+- 改进 Codex 一键配置及回读验证，区分新增、复用、冲突和失败，不覆盖不匹配的同名配置。
+- 保留原版 MCP v0.5.0 和 94 项工具，业务 handler 未修改。
+- 保留 1.0.1 的本地访问令牌机制；本机历史配置清理是开发设备迁移，不是安装后自动删除用户的其他配置。
+
+## 验证与下载
+
+- 本机安装、自动启动、Codex 原生连接及读取、94 项工具发现通过。
+- 最终 DMG 静态分发检查通过；GitHub 资产大小及 SHA-256 与本地记录一致；发布端匿名下载复验通过。
+- [安装包](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.2-preview/DPM-Desktop-1.0.2-Preview-macOS-arm64.dmg)（54,434,793 字节）
+- [SHA256SUMS.txt](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.2-preview/SHA256SUMS.txt)
+- SHA-256：`96df68e61e6006b4afc38bf5ea6afdc5e5976683588a1857f9f459ec263a20b1`
+- [GitHub Release](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.2-preview)
+
+## 已知限制
+
+当前仍是 ad-hoc 签名、未公证 Preview。第二台 Mac 实测、注销后凭据继承及自动更新尚未验证。Illustrator 后台文字创建可能延迟或超时，超时后应先回读实际状态，避免重复写入；必要时切换 Illustrator 至前台。保留此前已知兼容性限制。
+
+---
+
 # DPM Desktop 1.0.1 Preview · Build 3
 
 本次 Preview 基于正式源码提交 `a4fcd908c1c2f25694cdf2c1c5a4e394a2eaec3d`，保留 1.0.0 历史版本。
