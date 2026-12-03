@@ -2,7 +2,6 @@
 
 [![Latest Preview](https://img.shields.io/badge/Latest%20Preview-v1.0.1%20Build%203-f59e0b?logo=github)](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.1-preview)
 
-[![Release](https://img.shields.io/badge/Release-v1.0.0%20Preview-2563eb?logo=github)](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.0-preview)
 ![Platform](https://img.shields.io/badge/macOS-15%2B%20%7C%20Apple%20Silicon-111827?logo=apple)
 ![MCP Runtime](https://img.shields.io/badge/MCP-v0.5.0-2563eb)
 ![Tools](https://img.shields.io/badge/MCP%20Tools-94-2563eb)
@@ -22,36 +21,32 @@ DPM Desktop 将已有的 [Illustrator MCP](https://github.com/BlahBlahBlahBB/des
 
 ## 📂 Download
 
-### 最新：1.0.1 Preview · Build 3
+### 最新：1.0.1 Preview · Build 3 · Apple Silicon
 
-- [下载 DPM-Desktop-1.0.1-Preview-macOS-arm64.dmg](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/DPM-Desktop-1.0.1-Preview-macOS-arm64.dmg)
-- [SHA-256 校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/SHA256SUMS.txt)
+<a href="https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/DPM-Desktop-1.0.1-Preview-macOS-arm64.dmg"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-1.0.1%20Preview-black?style=for-the-badge&logo=apple" alt="下载 DPM Desktop 1.0.1 Preview"></a>
+
+- [查看发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.1-preview) · [SHA-256 校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/SHA256SUMS.txt)
+- 安装包：41.15 MB（41,152,641 字节）；包含 App 和内嵌 MCP Runtime / Node.js。
 - 版本：1.0.1；Build：3；MCP Runtime：v0.5.0；工具：94 项。
-- 主要更新：取消启动时 Keychain 依赖；自动初始化本地访问令牌；默认复制包含 `Bearer` 前缀的令牌，并支持单独复制原始令牌。
-
-1.0.1 Preview 保留未公证、系统兼容性、凭据存储及其他既有重要说明。Illustrator 后台文字创建可能延迟或超时；超时后请先回读对象状态，必要时切换 Illustrator 到前台。后台状态不被描述为已证实的唯一根因。
-
-### macOS · Apple Silicon
-
-<a href="https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.0-preview/DPM-Desktop-1.0.0-Preview-macOS-arm64.dmg"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-1.0.0%20Preview-black?style=for-the-badge&logo=apple" alt="下载 DPM Desktop 1.0.0 Preview"></a>
-
-- [查看 v1.0.0-preview Release](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.0-preview)
-- [SHA-256 校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.0-preview/SHA256SUMS.txt)
-- 安装包 76.80 MB（76,803,596 字节）；包含 App 和内嵌 MCP Runtime / Node.js 环境。
+- 主要更新：移除启动时 Keychain 依赖；自动初始化本机访问令牌；默认复制包含 `Bearer` 前缀的令牌，并支持单独复制原始令牌。
 
 下载后在终端校验：
 
 ```bash
-shasum -a 256 ~/Downloads/DPM-Desktop-1.0.0-Preview-macOS-arm64.dmg
+shasum -a 256 ~/Downloads/DPM-Desktop-1.0.1-Preview-macOS-arm64.dmg
 ```
 
-本次测试包的预期 SHA-256：
+预期 SHA-256：
 
 ```text
-d20ca95cdf7e135595a1435b912a9f021f72d4c1b1e7afccd4ee663e51dae64b
+b8130a85fbad9a281f72bfc9f1da7aef7ca873a06af20cec56da9636146620b8
 ```
 
-以对应 Release 随附的 `SHA256SUMS.txt` 为准。校验值不匹配时不要安装。
+GitHub 发布资产的 SHA-256 与本地构建记录一致；发布端的完整匿名下载复验因网络传输错误尚未完成。校验值不匹配时不要安装。
+
+### 历史版本
+
+[v1.0.0 Preview · Build 1](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.0-preview) · [历史校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.0-preview/SHA256SUMS.txt)
 
 <br>
 
@@ -87,6 +82,8 @@ http://127.0.0.1:43136/mcp
 ```
 
 HTTP 认证使用 `Authorization: Bearer <你的本机访问令牌>`。以 App 实际显示的地址为准。访问令牌用于本机 MCP 连接，并非软件激活码。
+
+1.0.1 将 App 的本机访问令牌保存于当前用户专属文件（权限 `0600`，目录 `0700`），启动时不再读取或写入 Keychain。文件权限限制其他普通用户访问，但不能提供 Keychain 同等级的同用户进程隔离。若旧令牌无法继续使用并生成了新令牌，需要更新客户端配置。复制时请按客户端要求选择完整 `Bearer` 值或原始令牌，避免重复添加前缀。
 
 当前服务仅用于本机连接，不提供远程 MCP 服务。其他 MCP 客户端的兼容性未逐一验证。
 
@@ -141,7 +138,7 @@ DPM Desktop 是原版 Illustrator MCP 的 macOS 管理外壳，而不是另一�
 | 保存与导出 | 工作副本、AI、10 张姓名贴 PNG、10 页 PDF，原始模板哈希保持一致 |
 | Codex 原生 MCP | Illustrator 状态及文档信息读取通过 |
 
-上述生产验证来自使用相同原版 Runtime 的 Plan B QA 基线；当前安装包已完成本机安装、签名及 MCP 握手烟测。尚未在第二台 Mac 重跑上述业务案例。
+上述生产验证来自使用相同原版 Runtime 的 Plan B QA 基线；1.0.0 安装包已完成本机安装、签名及 MCP 握手烟测，1.0.1 Build 3 已完成本机启动及 Agent 原生读写验证。尚未在第二台 Mac 重跑上述业务案例。
 
 <br>
 
@@ -161,6 +158,7 @@ DPM Desktop 是原版 Illustrator MCP 的 macOS 管理外壳，而不是另一�
 ## ⚠️ Preview 已知限制
 
 - 当前为 ad-hoc 签名、未公证测试包，Gatekeeper 可能拦截。
+- Illustrator 后台文字创建可能出现延迟或 30 秒超时；写入可能已发生。遇到超时应先回读实际文档状态，避免直接重复写入，必要时将 Illustrator 切换到前台。焦点状态尚未证实为唯一根因。
 - 多个 HTTP 客户端共享原版进程的 workflow 状态，建议单 Agent 顺序执行，避免并行操作同一 Illustrator 实例。
 - Smart Text 自动重排成功后，`modify_object` 的响应可能仍返回重排前的高度；后续布局计算前应重新读取最终对象或画板信息。
 - macOS 注销或重新登录后，Codex 的会话凭证可能需要重新配置。
@@ -197,7 +195,15 @@ DPM Desktop 保留原版业务 handler，不为桌面封装重新迁移工具。
 
 ## 📌 Release scope
 
-**v1.0.0-preview · Build 1**
+**v1.0.1-preview · Build 3**
+
+- 移除启动流程的 Keychain 依赖，保留自动启动及原有 94 项 MCP 工具。
+- 本机用户实测：启动无 Keychain 密码弹窗、Bearer 展示、MCP 原生读取及设计写入最终完成。
+- Illustrator 后台文字创建仍存在已知延迟或超时限制；未修改原版业务 handler。
+- 本地分发检查通过；GitHub 资产大小及 digest 与本地构建记录一致，完整匿名下载复验尚待完成。
+- 正式 Logo、公证、第二台 Mac 实测及最终安装包的一键配置完整验证仍待完成。
+
+**v1.0.0-preview · Build 1（历史基线）**
 
 - 原有 macOS 多页面界面与自动启动行为保留。
 - 原版 MCP v0.5.0：94/94 descriptor 一致，业务 handler 修改数为 0。
