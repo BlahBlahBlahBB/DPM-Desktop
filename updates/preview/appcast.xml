@@ -1,0 +1,20 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>DPM Desktop</title>
+        <item>
+            <title>1.0.3</title>
+            <pubDate>Fri, 04 Dec 2026 15:33:35 +0800</pubDate>
+            <sparkle:channel>preview</sparkle:channel>
+            <sparkle:version>5</sparkle:version>
+            <sparkle:shortVersionString>1.0.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.3-preview/DPM-Desktop-1.0.3-Preview-macOS-arm64.zip" length="52478599" type="application/octet-stream" sparkle:edSignature="4FJg9Q12xu6qkQDTtGDDVhcyh9C1pqSLm5Jwj0XzWed0A0TR54hLqymbXSm2cL+xMOojN8ebO6/K3ulnW6xTCA=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: eW70L4kKnNGieyUQDBgrNWD5Zdz6OgA0cZ8IAIRAo4NIIIZcn/tDu7124khbzA5SqxxtGPhEp/jNdmGiUoBxBQ==
+length: 1219
+-->
