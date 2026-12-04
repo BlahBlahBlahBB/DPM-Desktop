@@ -1,3 +1,34 @@
+# DPM Desktop 1.0.3 Preview · Build 5
+
+发布于 2026-12-04，适用于 Apple Silicon（arm64）、macOS 15.0 或更新版本。
+
+## 更新内容
+
+- 设置页新增 Sparkle 2.10.1 更新功能：自动检查与手动检查更新。
+- 独立 Preview 更新源、签名 appcast 和签名 ZIP。
+- 可选登录 Mac 时启动 DPM，默认关闭。
+- 关于页增加作者链接并简化布局，保留第三方许可证。
+- 保留原访问令牌、`dpm-desktop` 配置、`DPM_DESKTOP_TOKEN` 和 43136 本地端口。
+- 原版 MCP Runtime v0.5.0、94 项工具及业务 handler 保持不变。
+
+## 安装与更新
+
+从 1.0.2 或更早版本升级，请先手动下载安装 1.0.3 DMG。后续版本可通过「设置 → 更新」检查并安装更新。
+
+- [首次安装 DMG](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.3-preview/DPM-Desktop-1.0.3-Preview-macOS-arm64.dmg)（79,149,332 字节）
+- DMG SHA-256：`fd1ce61ec52a14e33fc842e4bd13e8769d1ab46aed12e0c9cbe383814009f418`
+- [签名更新 ZIP](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.3-preview/DPM-Desktop-1.0.3-Preview-macOS-arm64.zip)（52,478,599 字节）
+- ZIP SHA-256：`e924a0d1ea62d1770b5256e48747924489411f0f28ee45da483b7c0df3de2607`
+- [SHA256SUMS.txt](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.3-preview/SHA256SUMS.txt)
+- [正式 Preview appcast](https://raw.githubusercontent.com/BlahBlahBlahBB/DPM-Desktop/main/updates/preview/appcast.xml)
+- [GitHub Release](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.3-preview)
+
+## 验证与限制
+
+受控真实升级已完成下载、验签、安装及重启，并验证原凭据、Codex 配置及 MCP 连接连续性。篡改 ZIP 被拒绝。发布端已完成公开 DMG/ZIP 下载哈希校验、线上签名验证与 feed 版本检查，正式安装后发现 94 项工具。最终发布版界面「检查更新」提示及真实登录启动仍待用户确认。当前为 ad-hoc 签名、未公证 Preview；跨设备兼容性与注销后凭据继承仍待实测。保留 Illustrator 后台文字创建可能延迟或超时等既有兼容性限制。
+
+---
+
 # DPM Desktop 1.0.2 Preview · Build 4
 
 发布于 2026-12-03，适用于 Apple Silicon（arm64）、macOS 15.0 或更新版本。

@@ -1,6 +1,6 @@
 # DPM Desktop
 
-[![Latest Preview](https://img.shields.io/badge/Latest%20Preview-v1.0.2%20Build%204-f59e0b?logo=github)](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.2-preview)
+[![Latest Preview](https://img.shields.io/badge/Latest%20Preview-v1.0.3%20Build%205-f59e0b?logo=github)](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.3-preview)
 
 ![Platform](https://img.shields.io/badge/macOS-15%2B%20%7C%20Apple%20Silicon-111827?logo=apple)
 ![MCP Runtime](https://img.shields.io/badge/MCP-v0.5.0-2563eb)
@@ -11,41 +11,46 @@
 
 DPM Desktop 将已有的 [Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp) 封装为自包含的桌面 App，让 Codex 等支持 MCP 的客户端连接本机 Illustrator。保留原有 94 项工具及业务工作流，无需单独安装 Node.js 或 npm，无需为普通设计任务在 App 内再次审批。
 
-**快速入口：** [下载 1.0.2 Preview](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.2-preview/DPM-Desktop-1.0.2-Preview-macOS-arm64.dmg) · [发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.2-preview) · [原版 Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp)
+**快速入口：** [下载 1.0.3 Preview](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.3-preview/DPM-Desktop-1.0.3-Preview-macOS-arm64.dmg) · [发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.3-preview) · [原版 Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp)
 
-> **当前版本：DPM Desktop 1.0.2 Preview（Build 4）**
+> **当前版本：DPM Desktop 1.0.3 Preview（Build 5）**
 >
-> 这是供本地体验与跨设备测试的 Preview 版本，不是经过 Apple 公证的正式稳定发行版。当前采用 ad-hoc 签名，仅支持 Apple Silicon；另一台 Mac 的安装和业务兼容性尚待验证。本版本已集成正式 Logo 与 macOS App 图标。DPM Desktop 是独立项目，不是 Adobe 或 OpenAI 官方产品。
+> 这是供本地体验与跨设备测试的 Preview 版本，不是经过 Apple 公证的正式稳定发行版。当前采用 ad-hoc 签名，仅支持 Apple Silicon；另一台 Mac 的安装和业务兼容性尚待验证。本版本支持 Sparkle 应用内更新、可选登录启动及正式 Logo。DPM Desktop 是独立项目，不是 Adobe 或 OpenAI 官方产品。
 
 <br>
 
 ## 📂 Download
 
-### 最新：1.0.2 Preview · Build 4 · Apple Silicon
+### 最新：1.0.3 Preview · Build 5 · Apple Silicon
 
-<a href="https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.2-preview/DPM-Desktop-1.0.2-Preview-macOS-arm64.dmg"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-1.0.2%20Preview-black?style=for-the-badge&logo=apple" alt="下载 DPM Desktop 1.0.2 Preview"></a>
+<a href="https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.3-preview/DPM-Desktop-1.0.3-Preview-macOS-arm64.dmg"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-1.0.3%20Preview-black?style=for-the-badge&logo=apple" alt="下载 DPM Desktop 1.0.3 Preview"></a>
 
-- [查看发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.2-preview) · [SHA-256 校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.2-preview/SHA256SUMS.txt)
-- 安装包：54.43 MB（54,434,793 字节）；包含 App 和内嵌 MCP Runtime / Node.js。
-- 版本：1.0.2；Build：4；MCP Runtime：v0.5.0；工具：94 项。
-- 本版更新：正式 Logo、macOS App 图标、正式 MCP 名称 `dpm-desktop`、改进 Codex 一键配置和回读验证。原版 Runtime 与业务 handler 保持不变。
+- [查看发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.3-preview) · [SHA-256 校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.3-preview/SHA256SUMS.txt)
+- 首次安装包：79.15 MB（79,149,332 字节）；包含 App、MCP Runtime / Node.js 及 Sparkle 更新框架。
+- 版本：1.0.3；Build：5；MCP Runtime：v0.5.0；工具：94 项。
+- 本版更新：Sparkle 自动检查与手动检查更新、可选登录启动、关于页作者信息及界面精简。
+
+**从 1.0.2 或更早版本升级，需要手动安装一次 1.0.3。** 后续版本可在 App 的「设置 → 更新」中检查更新。
 
 下载后在终端校验：
 
 ```bash
-shasum -a 256 ~/Downloads/DPM-Desktop-1.0.2-Preview-macOS-arm64.dmg
+shasum -a 256 ~/Downloads/DPM-Desktop-1.0.3-Preview-macOS-arm64.dmg
 ```
 
 预期 SHA-256：
 
 ```text
-96df68e61e6006b4afc38bf5ea6afdc5e5976683588a1857f9f459ec263a20b1
+fd1ce61ec52a14e33fc842e4bd13e8769d1ab46aed12e0c9cbe383814009f418
 ```
 
-发布端已完成匿名下载及 SHA-256 校验；GitHub 发布资产的 digest 与本地构建记录一致。校验值不匹配时不要安装。
+发布端已完成 DMG 和更新 ZIP 的匿名下载及哈希校验；GitHub 发布资产的 digest 与构建记录一致。校验值不匹配时不要安装。
+
+Sparkle 使用独立的[签名更新 ZIP](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.3-preview/DPM-Desktop-1.0.3-Preview-macOS-arm64.zip)（52.48 MB）与[Preview 更新源](https://raw.githubusercontent.com/BlahBlahBlahBB/DPM-Desktop/main/updates/preview/appcast.xml)，普通首次安装请选择 DMG，不必手动下载 ZIP。
 
 ### 历史版本
 
+- [v1.0.2 Preview · Build 4](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.2-preview) · [校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.2-preview/SHA256SUMS.txt)
 - [v1.0.1 Preview · Build 3](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.1-preview) · [校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.1-preview/SHA256SUMS.txt)
 - [v1.0.0 Preview · Build 1](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.0-preview) · [校验文件](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.0-preview/SHA256SUMS.txt)
 
@@ -72,7 +77,7 @@ shasum -a 256 ~/Downloads/DPM-Desktop-1.0.2-Preview-macOS-arm64.dmg
 3. 完全退出并重新打开 Codex，使其加载 MCP 配置。
 4. 在 Codex 的 MCP 服务器列表中确认 `dpm-desktop` 已启用，再让 Codex 使用该服务器查询 `illustrator_status` 和 `get_document_info`。
 
-1.0.2 的一键配置会新增或复用 `dpm-desktop`，并回读核对名称、启用状态、Streamable HTTP、URL 和 Bearer 环境变量引用（`DPM_DESKTOP_TOKEN`）。同名冲突时保留现有配置，不直接覆盖。新增、复用、冲突和失败分别提示。App 的 MCP 握手状态不等同于 Codex 已连接。
+自 1.0.2 起，一键配置会新增或复用 `dpm-desktop`，并回读核对名称、启用状态、Streamable HTTP、URL 和 Bearer 环境变量引用（`DPM_DESKTOP_TOKEN`）。同名冲突时保留现有配置，不直接覆盖。新增、复用、冲突和失败分别提示。App 的 MCP 握手状态不等同于 Codex 已连接。
 
 本机已验证首次添加、重复复用、隔离冲突保护及重启 Codex 桌面后的 94 项工具发现和原生读取。旧版用户如仍有历史 DPM 连接，可核对后手动移除不再使用的条目，避免重复连接同一 Runtime；新版不会自动删除其他 MCP 配置。当前实现使用用户会话环境凭证；macOS 注销或重新登录后可能需要再次配置。不要将访问令牌发送给他人或粘贴到公开日志、截图和 Issue。第二台 Mac 的完整流程仍待验证。
 
@@ -92,7 +97,12 @@ HTTP 认证使用 `Authorization: Bearer <你的本机访问令牌>`。以 App �
 
 ### 更新与退出
 
-当前 Preview 通过 GitHub Releases 手动下载安装。更新前完全退出旧版 App，再替换「应用程序」中的 App。避免同时运行多个控制同一 Illustrator 实例的 DPM Runtime。尚未验证正式安装身份迁移及自动更新能力。
+- 从 1.0.2 或更早版本升级：完全退出旧版 App，从 GitHub 下载 1.0.3 DMG，替换「应用程序」中的 App。
+- 从 1.0.3 起：在「设置 → 更新」开启自动检查，或点击「检查更新」。Sparkle 下载并验证签名更新包，按提示安装及重启。
+- 受控实机升级测试已确认：原有访问令牌、Codex 配置、MCP 服务器名称与端点保持不变，服务重启后可以恢复连接并发现 94 项工具，正常情况下不需要重新配置 Codex。
+- 可在「设置 → 通用」开启「登录 Mac 时打开 DPM」，默认关闭；登录项注册及注销已经过本机验证，实际重新登录后的启动行为仍需确认。
+
+避免在更新时同时运行多个控制同一 Illustrator 实例的 DPM Runtime；进行软件升级前应结束正在执行的设计任务。若客户端保留了已断开的连接，先尝试重新连接。
 
 <br>
 
@@ -117,7 +127,8 @@ DPM Desktop 是原版 Illustrator MCP 的 macOS 管理外壳，而不是另一�
 - 概览：Illustrator 识别及 MCP 服务状态。
 - 连接：本机 MCP URL、Bearer Token、复制连接信息、Codex 配置入口。
 - 诊断：运行环境与服务信息。
-- 设置和关于：沿用原有桌面 App 结构。
+- 设置：语言、外观、可选登录启动、许可证及 Sparkle 更新检查。
+- 关于：正式 Logo、版本、构建编号、Runtime 版本及作者链接。
 - 支持浅色与深色外观；启动时尝试自动启动 MCP 服务。
 
 ### 94 项原版 Illustrator MCP 工具
@@ -143,7 +154,7 @@ DPM Desktop 是原版 Illustrator MCP 的 macOS 管理外壳，而不是另一�
 | 保存与导出 | 工作副本、AI、10 张姓名贴 PNG、10 页 PDF，原始模板哈希保持一致 |
 | Codex 原生 MCP | Illustrator 状态及文档信息读取通过 |
 
-上述生产验证来自使用相同原版 Runtime 的 Plan B QA 基线；1.0.0 安装包已完成本机安装、签名及 MCP 握手烟测，1.0.1 Build 3 已完成本机启动及 Agent 原生读写验证；1.0.2 Build 4 已完成本机安装、正式 MCP 命名迁移、Codex 一键配置及桌面端原生读取验证。尚未在第二台 Mac 重跑上述业务案例。
+上述生产验证来自使用相同原版 Runtime 的 Plan B QA 基线；1.0.0 安装包已完成本机安装、签名及 MCP 握手烟测，1.0.1 Build 3 已完成本机启动及 Agent 原生读写验证；1.0.2 Build 4 已完成本机安装、正式 MCP 命名迁移、Codex 一键配置及桌面端原生读取验证；1.0.3 Build 5 已完成受控 Sparkle 升级、连接连续性及正式安装后的 MCP 工具发现验证。尚未在第二台 Mac 重跑上述业务案例。
 
 <br>
 
@@ -167,6 +178,7 @@ DPM Desktop 是原版 Illustrator MCP 的 macOS 管理外壳，而不是另一�
 - 多个 HTTP 客户端共享原版进程的 workflow 状态，建议单 Agent 顺序执行，避免并行操作同一 Illustrator 实例。
 - Smart Text 自动重排成功后，`modify_object` 的响应可能仍返回重排前的高度；后续布局计算前应重新读取最终对象或画板信息。
 - macOS 注销或重新登录后，Codex 的会话凭证可能需要重新配置。
+- 正式更新源已上线，发布端验签及版本检查通过；最终版 App 的「检查更新」弹窗及真实注销/登录自动启动仍待用户确认。
 - 另一台 Mac 实际安装与生产验证仍待完成；暂不承诺所有 macOS / Illustrator / MCP 客户端组合的兼容性。
 - 旧版 DPM MCP 配置可能需要用户主动清理，避免重复连接；新版不会自动删除其他客户端配置。
 
@@ -200,7 +212,15 @@ DPM Desktop 保留原版业务 handler，不为桌面封装重新迁移工具。
 
 ## 📌 Release scope
 
-**v1.0.2-preview · Build 4**
+**v1.0.3-preview · Build 5**
+
+- 新增 Sparkle 2.10.1 自动检查及手动检查更新，独立 Preview 更新源及签名更新归档。
+- 受控真实升级完成下载、签名验证、App 替换及重启；篡改更新包被拒绝，原有凭据及 Codex 配置保留。
+- 新增可选 macOS 登录启动、关于页作者及链接，移除关于页底部冗余文字，保留 App 内第三方许可文件。
+- 公开 DMG / ZIP 下载哈希、线上签名校验、正式安装后 94 项工具发现通过；原版 Runtime 与业务 handler 保持不变。
+- 正式更新源仅包含 1.0.3 Build 5。实际界面检查更新及登录启动仍待用户确认；Developer ID、公证及跨设备验证仍待完成。
+
+**v1.0.2-preview · Build 4（历史基线）**
 
 - 集成正式 Logo 和 macOS App 图标；默认 MCP 名称为 `dpm-desktop`。
 - 一键配置支持回读验证、新增与复用区分、同名冲突保护；本机完成 Codex 桌面端重启后的原生连接与 94 项工具发现。

@@ -1,1 +1,3 @@
-96df68e61e6006b4afc38bf5ea6afdc5e5976683588a1857f9f459ec263a20b1  DPM-Desktop-1.0.2-Preview-macOS-arm64.dmg
+fd1ce61ec52a14e33fc842e4bd13e8769d1ab46aed12e0c9cbe383814009f418  DPM-Desktop-1.0.3-Preview-macOS-arm64.dmg
+e924a0d1ea62d1770b5256e48747924489411f0f28ee45da483b7c0df3de2607  DPM-Desktop-1.0.3-Preview-macOS-arm64.zip
+cbc5f4cc7d6089d420b51af04dfe1addc762f661dc9d4760908788a87dea8432  appcast.xml
