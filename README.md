@@ -1,6 +1,5 @@
-# DPM Desktop
+<img src="assets/dpm-logo.png" alt="DPM Desktop 正式 Logo" width="64" height="64"> # DPM Desktop
 
-<img src="assets/dpm-logo.png" alt="DPM Desktop 正式 Logo" width="64" height="64">
 
 [![Latest Preview](https://img.shields.io/badge/Latest%20Preview-v1.0.2%20Build%204-f59e0b?logo=github)](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.2-preview)
 
