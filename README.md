@@ -9,7 +9,7 @@
 
 **面向 Adobe Illustrator 的原生 macOS MCP 桌面管理工具。**
 
-DPM Desktop 将已有的 [Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp) 封装为自包含的桌面 App，让 Codex 等支持 MCP 的客户端连接本机 Illustrator。保留原有 94 项工具及业务工作流，无需单独安装 Node.js 或 npm，无需为普通设计任务在 App 内再次审批。
+DPM Desktop 将已有的 [Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp) 封装为自包含的桌面 App，让 Codex、WorkBuddy（腾讯）等支持 MCP 的客户端连接本机 Illustrator。保留原有 94 项工具及业务工作流，无需单独安装 Node.js 或 npm，无需为普通设计任务在 App 内再次审批。
 
 **快速入口：** [下载 1.0.3 Preview](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.3-preview/DPM-Desktop-1.0.3-Preview-macOS-arm64.dmg) · [发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.3-preview) · [原版 Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp)
 
@@ -81,6 +81,45 @@ Sparkle 使用独立的[签名更新 ZIP](https://github.com/BlahBlahBlahBB/DPM-
 
 本机已验证首次添加、重复复用、隔离冲突保护及重启 Codex 桌面后的 94 项工具发现和原生读取。旧版用户如仍有历史 DPM 连接，可核对后手动移除不再使用的条目，避免重复连接同一 Runtime；新版不会自动删除其他 MCP 配置。当前实现使用用户会话环境凭证；macOS 注销或重新登录后可能需要再次配置。不要将访问令牌发送给他人或粘贴到公开日志、截图和 Issue。第二台 Mac 的完整流程仍待验证。
 
+### 连接 WorkBuddy（腾讯）
+
+已在 DPM Desktop 1.0.3 Preview / Build 5 与 Illustrator 31.0.0 的本机环境完成 WorkBuddy 原生 MCP 连接及只读验证（2026-12-07），无需修改 DPM Desktop 或安装额外桥接程序。
+
+1. 在同一台 Mac 上启动 DPM Desktop、Illustrator 和 WorkBuddy。
+2. 在 WorkBuddy 打开「MCP 服务管理 → 配置 MCP」。本机实测配置路径为 `~/.workbuddy/mcp.json`。
+3. 将下方 `dpm-desktop` 条目加入现有 `mcpServers` 对象；若当前配置为空，可直接使用整个示例。不要覆盖其他 MCP 服务。
+4. 从 DPM Desktop 的连接页复制完整访问令牌，替换示例中的 `Bearer YOUR_TOKEN` 整段内容。默认复制值已包含 `Bearer` 前缀，不要重复添加。
+5. 保存配置；必要时重新打开 WorkBuddy。确认服务已连接，然后使用原生工具查询 `illustrator_status` 和 `get_document_info`。
+
+```json
+{
+  "mcpServers": {
+    "dpm-desktop": {
+      "type": "streamableHttp",
+      "url": "http://127.0.0.1:43136/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN"
+      },
+      "timeout": 60000
+    }
+  }
+}
+```
+
+以 App 实际显示的地址为准。示例中的令牌仅为占位符；不要公开真实令牌或含有令牌的配置文件。该方式为本机连接，不适用于直接从另一台设备或纯云端服务访问回环地址。
+
+### Agent 兼容性实测
+
+| 客户端 | 连接与工具发现 | 原生读取 | 原生写入 |
+| --- | --- | --- | --- |
+| Codex | 通过，94 项 | 通过 | 已验证指定设计案例 |
+| WorkBuddy | 通过，94 项 | 通过 | 尚未测试 |
+| 其他兼容 HTTP MCP 的客户端 | 待实测 | 待实测 | 待实测 |
+
+WorkBuddy 本次实际调用 `mcp__dpm-desktop__illustrator_status` 与 `mcp__dpm-desktop__get_document_info`，均成功返回数据，没有使用终端或其他工具替代，也未创建、修改或保存文档。94 项工具可被发现，不代表每项工具均已通过 WorkBuddy 实际调用验证。Illustrator 31.0.0 仍有上游未验证版本警告。
+
+建议不同 Agent 顺序使用同一 Illustrator 实例，避免并发写入。
+
 ### 连接其他 MCP 客户端
 
 从连接页复制本机 MCP 地址和访问令牌，按客户端实际支持的 Streamable HTTP MCP 配置方式填写。当前 Preview 的默认地址为：
@@ -93,7 +132,7 @@ HTTP 认证使用 `Authorization: Bearer <你的本机访问令牌>`。以 App �
 
 自 1.0.1 起，App 将本机访问令牌保存于当前用户专属文件（权限 `0600`，目录 `0700`），启动时不再读取或写入 Keychain。文件权限限制其他普通用户访问，但不能提供 Keychain 同等级的同用户进程隔离。若旧令牌无法继续使用并生成了新令牌，需要更新客户端配置。复制时请按客户端要求选择完整 `Bearer` 值或原始令牌，避免重复添加前缀。
 
-当前服务仅用于本机连接，不提供远程 MCP 服务。其他 MCP 客户端的兼容性未逐一验证。
+当前服务仅用于本机连接，不提供远程 MCP 服务。除上表已记录的实测范围外，其他客户端的兼容性仍待验证。
 
 ### 更新与退出
 
@@ -153,6 +192,7 @@ DPM Desktop 是原版 Illustrator MCP 的 macOS 管理外壳，而不是另一�
 | Smart Text | 短、中、长文本写入，长文触发文字框增长及下方对象重排，保持 20 pt 间距 |
 | 保存与导出 | 工作副本、AI、10 张姓名贴 PNG、10 页 PDF，原始模板哈希保持一致 |
 | Codex 原生 MCP | Illustrator 状态及文档信息读取通过 |
+| WorkBuddy 原生 MCP | 94 项工具发现，Illustrator 状态及文档信息读取通过；未执行写入 |
 
 上述生产验证来自使用相同原版 Runtime 的 Plan B QA 基线；1.0.0 安装包已完成本机安装、签名及 MCP 握手烟测，1.0.1 Build 3 已完成本机启动及 Agent 原生读写验证；1.0.2 Build 4 已完成本机安装、正式 MCP 命名迁移、Codex 一键配置及桌面端原生读取验证；1.0.3 Build 5 已完成受控 Sparkle 升级、连接连续性及正式安装后的 MCP 工具发现验证。尚未在第二台 Mac 重跑上述业务案例。
 
@@ -178,7 +218,7 @@ DPM Desktop 是原版 Illustrator MCP 的 macOS 管理外壳，而不是另一�
 - 多个 HTTP 客户端共享原版进程的 workflow 状态，建议单 Agent 顺序执行，避免并行操作同一 Illustrator 实例。
 - Smart Text 自动重排成功后，`modify_object` 的响应可能仍返回重排前的高度；后续布局计算前应重新读取最终对象或画板信息。
 - macOS 注销或重新登录后，Codex 的会话凭证可能需要重新配置。
-- 正式更新源已上线，发布端验签及版本检查通过；最终版 App 的「检查更新」弹窗及真实注销/登录自动启动仍待用户确认。
+- 正式更新源已上线，发布端验签及版本检查通过；最终版 App 的「检查更新」弹窗已由用户确认正常，登录启动开关可用，真实注销/登录自动启动仍待验证。
 - 另一台 Mac 实际安装与生产验证仍待完成；暂不承诺所有 macOS / Illustrator / MCP 客户端组合的兼容性。
 - 旧版 DPM MCP 配置可能需要用户主动清理，避免重复连接；新版不会自动删除其他客户端配置。
 
@@ -187,7 +227,7 @@ DPM Desktop 是原版 Illustrator MCP 的 macOS 管理外壳，而不是另一�
 ## 💾 技术架构
 
 ```text
-Codex / 支持 HTTP MCP 的 Agent
+Codex / WorkBuddy / 支持 HTTP MCP 的 Agent
                 │
      Loopback HTTP + Bearer
                 │
@@ -218,7 +258,8 @@ DPM Desktop 保留原版业务 handler，不为桌面封装重新迁移工具。
 - 受控真实升级完成下载、签名验证、App 替换及重启；篡改更新包被拒绝，原有凭据及 Codex 配置保留。
 - 新增可选 macOS 登录启动、关于页作者及链接，移除关于页底部冗余文字，保留 App 内第三方许可文件。
 - 公开 DMG / ZIP 下载哈希、线上签名校验、正式安装后 94 项工具发现通过；原版 Runtime 与业务 handler 保持不变。
-- 正式更新源仅包含 1.0.3 Build 5。实际界面检查更新及登录启动仍待用户确认；Developer ID、公证及跨设备验证仍待完成。
+- 正式更新源仅包含 1.0.3 Build 5。用户已确认实际界面检查更新及登录启动开关正常；Developer ID、公证、真实登录启动及跨设备验证仍待完成。
+- 2026-12-07 补充 WorkBuddy 本机连接兼容性：发现 94 项工具，原生状态和文档读取通过，写入尚未测试；无 App 或 Runtime 修改。
 
 **v1.0.2-preview · Build 4（历史基线）**
 
