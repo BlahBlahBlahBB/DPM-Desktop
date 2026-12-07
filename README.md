@@ -83,7 +83,7 @@ Sparkle 使用独立的[签名更新 ZIP](https://github.com/BlahBlahBlahBB/DPM-
 
 ### 连接 WorkBuddy（腾讯）
 
-已在 DPM Desktop 1.0.3 Preview / Build 5 与 Illustrator 31.0.0 的本机环境完成 WorkBuddy 原生 MCP 连接及只读验证（2026-12-07），无需修改 DPM Desktop 或安装额外桥接程序。
+已在 DPM Desktop 1.0.3 Preview / Build 5 与 Illustrator 31.0.0 的本机环境完成 WorkBuddy 原生 MCP 连接、读取及指定设计写入验证（2026-12-07），无需修改 DPM Desktop 或安装额外桥接程序。
 
 1. 在同一台 Mac 上启动 DPM Desktop、Illustrator 和 WorkBuddy。
 2. 在 WorkBuddy 打开「MCP 服务管理 → 配置 MCP」。本机实测配置路径为 `~/.workbuddy/mcp.json`。
@@ -113,10 +113,12 @@ Sparkle 使用独立的[签名更新 ZIP](https://github.com/BlahBlahBlahBB/DPM-
 | 客户端 | 连接与工具发现 | 原生读取 | 原生写入 |
 | --- | --- | --- | --- |
 | Codex | 通过，94 项 | 通过 | 已验证指定设计案例 |
-| WorkBuddy | 通过，94 项 | 通过 | 尚未测试 |
+| WorkBuddy | 通过，94 项 | 通过 | 已验证指定设计案例（含超时后回读恢复） |
 | 其他兼容 HTTP MCP 的客户端 | 待实测 | 待实测 | 待实测 |
 
-WorkBuddy 本次实际调用 `mcp__dpm-desktop__illustrator_status` 与 `mcp__dpm-desktop__get_document_info`，均成功返回数据，没有使用终端或其他工具替代，也未创建、修改或保存文档。94 项工具可被发现，不代表每项工具均已通过 WorkBuddy 实际调用验证。Illustrator 31.0.0 仍有上游未验证版本警告。
+WorkBuddy 首次只读测试实际调用 `mcp__dpm-desktop__illustrator_status` 与 `mcp__dpm-desktop__get_document_info`，均成功返回数据。随后通过原生 MCP 完成独立测试文档的设计写入：新建 800×800 RGB 文档、400×400 橙色无描边正方形（#FF6B00）、白色 36 pt 文字及精确居中，最终回读确认属性。测试共 13 次工具调用，其中 4 次写入、9 次只读或诊断；未保存测试文档，未操作原有设计文档。两轮均未使用终端或其他工具替代执行。
+
+写入测试中，`create_text_frame` 和一次 `get_document_structure` 返回 SIGTERM，状态接口一度返回不可用，随后回读恢复并确认文字已创建，无需重复写入。另有 `get_typography_metrics` 返回字号 null/mixed，而 `get_text_frame_detail` 返回 36 pt 的读取差异。上述异常原因尚未完全确认。任务精确耗时未测量。94 项工具可被发现，不代表每项工具均已通过 WorkBuddy 实际调用验证。Illustrator 31.0.0 仍有上游未验证版本警告。
 
 建议不同 Agent 顺序使用同一 Illustrator 实例，避免并发写入。
 
@@ -192,7 +194,7 @@ DPM Desktop 是原版 Illustrator MCP 的 macOS 管理外壳，而不是另一�
 | Smart Text | 短、中、长文本写入，长文触发文字框增长及下方对象重排，保持 20 pt 间距 |
 | 保存与导出 | 工作副本、AI、10 张姓名贴 PNG、10 页 PDF，原始模板哈希保持一致 |
 | Codex 原生 MCP | Illustrator 状态及文档信息读取通过 |
-| WorkBuddy 原生 MCP | 94 项工具发现，Illustrator 状态及文档信息读取通过；未执行写入 |
+| WorkBuddy 原生 MCP | 94 项工具发现、状态及文档读取、独立文档图形与文字创建及居中通过；含超时后回读恢复 |
 
 上述生产验证来自使用相同原版 Runtime 的 Plan B QA 基线；1.0.0 安装包已完成本机安装、签名及 MCP 握手烟测，1.0.1 Build 3 已完成本机启动及 Agent 原生读写验证；1.0.2 Build 4 已完成本机安装、正式 MCP 命名迁移、Codex 一键配置及桌面端原生读取验证；1.0.3 Build 5 已完成受控 Sparkle 升级、连接连续性及正式安装后的 MCP 工具发现验证。尚未在第二台 Mac 重跑上述业务案例。
 
@@ -259,7 +261,7 @@ DPM Desktop 保留原版业务 handler，不为桌面封装重新迁移工具。
 - 新增可选 macOS 登录启动、关于页作者及链接，移除关于页底部冗余文字，保留 App 内第三方许可文件。
 - 公开 DMG / ZIP 下载哈希、线上签名校验、正式安装后 94 项工具发现通过；原版 Runtime 与业务 handler 保持不变。
 - 正式更新源仅包含 1.0.3 Build 5。用户已确认实际界面检查更新及登录启动开关正常；Developer ID、公证、真实登录启动及跨设备验证仍待完成。
-- 2026-12-07 补充 WorkBuddy 本机连接兼容性：发现 94 项工具，原生状态和文档读取通过，写入尚未测试；无 App 或 Runtime 修改。
+- 2026-12-07 补充 WorkBuddy 本机连接兼容性：发现 94 项工具，原生状态和文档读取及指定设计写入通过；执行中出现超时及读取差异，已记录；无 App 或 Runtime 修改。
 
 **v1.0.2-preview · Build 4（历史基线）**
 
