@@ -13,6 +13,8 @@ DPM Desktop 将已有的 [Illustrator MCP](https://github.com/BlahBlahBlahBB/des
 
 **快速入口：** [下载 1.0.3 Preview](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.3-preview/DPM-Desktop-1.0.3-Preview-macOS-arm64.dmg) · [发布说明](https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/tag/v1.0.3-preview) · [原版 Illustrator MCP](https://github.com/BlahBlahBlahBB/design-production-mcp)
 
+**Agent 连接教程：** [Codex 一键配置](#连接-codex) · [WorkBuddy 配置教程](#workbuddy-setup)
+
 > **当前版本：DPM Desktop 1.0.3 Preview（Build 5）**
 >
 > 这是供本地体验与跨设备测试的 Preview 版本，不是经过 Apple 公证的正式稳定发行版。当前采用 ad-hoc 签名，仅支持 Apple Silicon；另一台 Mac 的安装和业务兼容性尚待验证。本版本支持 Sparkle 应用内更新、可选登录启动及正式 Logo。DPM Desktop 是独立项目，不是 Adobe 或 OpenAI 官方产品。
@@ -81,6 +83,8 @@ Sparkle 使用独立的[签名更新 ZIP](https://github.com/BlahBlahBlahBB/DPM-
 
 本机已验证首次添加、重复复用、隔离冲突保护及重启 Codex 桌面后的 94 项工具发现和原生读取。旧版用户如仍有历史 DPM 连接，可核对后手动移除不再使用的条目，避免重复连接同一 Runtime；新版不会自动删除其他 MCP 配置。当前实现使用用户会话环境凭证；macOS 注销或重新登录后可能需要再次配置。不要将访问令牌发送给他人或粘贴到公开日志、截图和 Issue。第二台 Mac 的完整流程仍待验证。
 
+<a name="workbuddy-setup"></a>
+
 ### 连接 WorkBuddy（腾讯）
 
 已在 DPM Desktop 1.0.3 Preview / Build 5 与 Illustrator 31.0.0 的本机环境完成 WorkBuddy 原生 MCP 连接、读取及指定设计写入验证（2026-12-07），无需修改 DPM Desktop 或安装额外桥接程序。
@@ -107,6 +111,21 @@ Sparkle 使用独立的[签名更新 ZIP](https://github.com/BlahBlahBlahBB/DPM-
 ```
 
 以 App 实际显示的地址为准。示例中的令牌仅为占位符；不要公开真实令牌或含有令牌的配置文件。该方式为本机连接，不适用于直接从另一台设备或纯云端服务访问回环地址。
+
+#### 验证连接
+
+保存配置后，保持 DPM Desktop 和 Illustrator 运行，在 WorkBuddy 新会话中发送以下指令：
+
+```text
+仅使用 dpm-desktop 原生 MCP 工具。
+确认连接状态及发现的工具数量。
+调用 illustrator_status 和 get_document_info。
+报告实际工具名称及执行结果。
+不使用终端或其他工具替代执行。
+不创建、修改或保存任何 Illustrator 文档。
+```
+
+预期发现 94 项工具，两个读取接口均成功返回。如果连接失败，先确认 DPM Desktop 的 MCP 服务已验证、URL 与 App 显示一致、Authorization 值包含且仅包含一次 Bearer 前缀，再重新加载 WorkBuddy 配置。不要公开真实访问令牌。
 
 ### Agent 兼容性实测
 
