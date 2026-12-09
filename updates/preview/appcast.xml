@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>DPM Desktop</title>
         <item>
-            <title>1.0.3</title>
-            <pubDate>Fri, 04 Dec 2026 15:33:35 +0800</pubDate>
+            <title>1.0.4</title>
+            <pubDate>Tue, 08 Dec 2026 16:32:15 +0800</pubDate>
             <sparkle:channel>preview</sparkle:channel>
-            <sparkle:version>5</sparkle:version>
-            <sparkle:shortVersionString>1.0.3</sparkle:shortVersionString>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.3-preview/DPM-Desktop-1.0.3-Preview-macOS-arm64.zip" length="52478599" type="application/octet-stream" sparkle:edSignature="4FJg9Q12xu6qkQDTtGDDVhcyh9C1pqSLm5Jwj0XzWed0A0TR54hLqymbXSm2cL+xMOojN8ebO6/K3ulnW6xTCA=="></enclosure>
+            <enclosure url="https://github.com/BlahBlahBlahBB/DPM-Desktop/releases/download/v1.0.4-preview/DPM-Desktop-1.0.4-Preview-macOS-arm64.zip" length="52481015" type="application/octet-stream" sparkle:edSignature="78kf+rWOxHipXRxrDLbzkuIXmIQYAyyUZKIPe6+z0uKrZaaVQr6RObpSIWpZSsloQEsM/kPBGQX0awKQ0oxXCg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: eW70L4kKnNGieyUQDBgrNWD5Zdz6OgA0cZ8IAIRAo4NIIIZcn/tDu7124khbzA5SqxxtGPhEp/jNdmGiUoBxBQ==
+edSignature: BWuAAc1OqrkeudkdOKJhYeAx7vjwQvUezk1OuZsl3QXic2MXKgaGBR3ZoEwvvQznK8IQPDQSfG7YyLbOmjjDDw==
 length: 1219
 -->
